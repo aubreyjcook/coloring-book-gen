@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Design preview grid (dev)</title>
+  <style>
+    body { margin: 0; padding: 14px; background: #eee; font-family: system-ui, sans-serif; }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    .row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .cell { background: #fff; border: 1px solid #ccc; padding: 8px; }
+    .cell .label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .cell canvas { display: block; border: 1px solid #ddd; }
+    .cell.error { background: #ffe0e0; }
+    .cell .err { font-size: 11px; color: #b00; max-width: 360px; }
+    .note { font-size: 12px; color: #555; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Coloring Page Studio — design preview grid (dev tool)</h1>
+  <p class="note">Hash: <code>#start=0&count=6</code> picks rows. Seed is fixed (1234567) so every level of every design can be eyeballed.</p>
+  <div id="grid"></div>
+  <script src="../js/generators.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var DESIGNS = window.CBG_DESIGNS;
+      var Painter = window.CBG_Painter;
+      var makeRng = window.CBG_makeRng;
+
+      function parseHash() {
+        var h = (location.hash || '#start=0&count=99').replace('#', '');
+        var out = { start: 0, count: 99 };
+        h.split('&').forEach(function (pair) {
+          var kv = pair.split('=');
+          out[kv[0]] = parseInt(kv[1], 10);
+        });
+        return out;
+      }
+
+      function draw(canvas, key, level) {
+        canvas.width = 380;
+        canvas.height = 380;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, 380, 380);
+        ctx.strokeStyle = '#1f1f23';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        var P = new Painter(ctx, 380, 0.004, makeRng(1234567));
+        DESIGNS[key].draw(P, level);
+      }
+
+      var opts = parseHash();
+      var keys = Object.keys(DESIGNS).slice(opts.start, opts.start + opts.count);
+      var grid = document.getElementById('grid');
+
+      keys.forEach(function (key) {
+        var d = DESIGNS[key];
+        var row = document.createElement('div');
+        row.className = 'row';
+        for (var level = 1; level <= 3; level++) {
+          var cell = document.createElement('div');
+          cell.className = 'cell';
+          var label = document.createElement('div');
+          label.className = 'label';
+          label.textContent = d.emoji + ' ' + d.name + ' · L' + level;
+          cell.appendChild(label);
+          var cv = document.createElement('canvas');
+          cell.appendChild(cv);
+          try {
+            draw(cv, key, level);
+          } catch (e) {
+            cell.classList.add('error');
+            var err = document.createElement('div');
+            err.className = 'err';
+            err.textContent = 'ERROR: ' + e.message;
+            cell.appendChild(err);
+          }
+          row.appendChild(cell);
+        }
+        grid.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>

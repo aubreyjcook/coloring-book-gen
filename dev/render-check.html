@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>render-check</title>
+</head>
+<body>
+  <pre id="out">running…</pre>
+  <script src="../js/generators.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var DESIGNS = window.CBG_DESIGNS;
+      var Painter = window.CBG_Painter;
+      var makeRng = window.CBG_makeRng;
+      var out = document.getElementById('out');
+      var lines = [];
+      var errors = 0;
+
+      function analyze(key, level) {
+        var size = 700;
+        var cv = document.createElement('canvas');
+        cv.width = size; cv.height = size;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.strokeStyle = '#111';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        var P = new Painter(ctx, size, 0.004, makeRng(20241208));
+        DESIGNS[key].draw(P, level);
+
+        var img = ctx.getImageData(0, 0, size, size).data;
+        var ink = 0, minX = size, minY = size, maxX = -1, maxY = -1;
+        for (var y = 0; y < size; y++) {
+          for (var x = 0; x < size; x++) {
+            var idx = (y * size + x) * 4;
+            if (img[idx] < 128) {
+              ink++;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        var ratio = (ink / (size * size)) * 100;
+        var flags = [];
+        if (ratio < 0.4) flags.push('TOO_SPARSE');
+        if (ratio > 34) flags.push('TOO_DENSE'); /* tile patterns are intentionally dense */
+        if (minX <= 2 || minY <= 2 || maxX >= size - 3 || maxY >= size - 3) flags.push('EDGE_CLIP');
+        var bbox = minX + ',' + minY + '..' + maxX + ',' + maxY;
+        return { ratio: ratio, flags: flags, bbox: bbox };
+      }
+
+      Object.keys(DESIGNS).forEach(function (key) {
+        for (var level = 1; level <= 3; level++) {
+          try {
+            var r = analyze(key, level);
+            var status = r.flags.length ? 'WARN[' + r.flags.join(',') + ']' : 'OK';
+            lines.push(key + ' L' + level + ' ink=' + r.ratio.toFixed(2) + '% bbox=' + r.bbox + ' ' + status);
+            if (r.flags.length) errors++;
+          } catch (e) {
+            errors++;
+            lines.push(key + ' L' + level + ' EXCEPTION: ' + e.message);
+          }
+        }
+      });
+
+      out.textContent = lines.join('\n');
+      document.title = 'DONE errors=' + errors;
+    })();
+  </script>
+</body>
+</html>

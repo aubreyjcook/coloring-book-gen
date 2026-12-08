@@ -1,54 +1,92 @@
-# TS Vite
+# 🖍️ Coloring Page Studio — Free Printable Coloring Page Generator
 
-Starter for a TypeScript program that runs in the browser. The page is TypeScript and the DOM. [Vite](https://vite.dev/) serves it during development and writes the production bundle. The TypeScript compiler typechecks the program and leaves emit to Vite (`noEmit`).
+A static, dependency-free web app that generates unique printable coloring book pages in the browser: mandalas, kaleidoscopes, tile patterns, flowers, butterflies, animals, and adventure scenes. Every design is drawn with plain Canvas line art from a seeded random generator — billions of variations, zero backend, zero accounts.
 
-Node.js 22.12 or newer and pnpm 11. The package manager is pinned in `package.json` (`packageManager`).
+Built with Google AdSense in mind: substantive original content (How-it-works, Why-coloring, FAQ), clear ad separation and labeling, GDPR consent handling, `ads.txt`, `robots.txt`, `sitemap.xml`, and full Privacy Policy / Terms pages.
 
-## Layout
+## Features
 
-```
-index.html                 Browser entry. Loads /src/main.ts.
-src/main.ts                Program entry. Mounts the page into #app.
-src/greet.ts               Sample module, imported as @/greet.
-src/style.css              Page styles, imported from main.ts.
-src/vite-env.d.ts          Types for import.meta.env.
-vite.config.ts             Vite: @ alias and the dev-server port.
-tsconfig.json              Project references for the two configs below.
-tsconfig.app.json          Typecheck src/ (browser, DOM).
-tsconfig.node.json         Typecheck vite.config.ts (Node).
-.env.example               Tracked list of VITE_ variables.
-package.json               Scripts and devDependencies.
-```
+- **12 procedural designs** across 4 categories (Mandalas & Patterns, Nature, Animals, Adventure)
+- **Endless variations** — deterministic seeded generator; “New variation” and “Surprise me”
+- **3 detail levels** (Simple / Medium / Detailed) + adjustable line thickness
+- **Print straight from the browser** — renders at 2048×2048 (~300 DPI), formatted for A4/Letter portrait
+- **Download as PNG** at print resolution
+- **Favorites** saved in `localStorage` (never leaves the device) — build a personal coloring book
+- **No accounts, no uploads, family-friendly** — works on desktop, tablet, and phone
+- **AdSense-ready**: consent-gated ad loader, labeled responsive ad slots, content-rich pages
 
-`node_modules/`, `dist/`, and `.env` are gitignored. Copy `.env.example` to `.env` before the first run.
+## Run it
 
-## Quick start
+No build step. Open `index.html` directly in any modern browser, or serve the folder:
 
 ```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-pnpm install
-pnpm dev
+# Python
+python -m http.server 8000
+# or Node
+npx serve .
 ```
 
-Open http://localhost:5173. The page heading is `Hello, TS Vite`: `greet` in `src/greet.ts` plus `VITE_APP_TITLE` from `.env`.
+Then open `http://localhost:8000`. For deployment, upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, or cheap shared hosting).
 
-```powershell
-pnpm typecheck   # tsc only
-pnpm build       # typecheck, then write dist/
-pnpm preview     # serve dist/
+## Project layout
+
+```
+index.html            Home page: generator, favorites, content, ad slots, print sheet
+privacy.html          Privacy Policy (required for AdSense)
+terms.html            Terms of Use
+ads.txt               AdSense seller declaration (replace publisher ID)
+robots.txt            Crawler rules + sitemap link
+sitemap.xml           Sitemap (replace domain)
+css/styles.css        All styles, responsive + print rules
+js/generators.js      Line-art engine: Painter helpers + 12 designs
+js/app.js             UI logic, favorites, print, download
+js/adsense.js         Consent banner + AdSense script loader
+dev/preview-grid.html Dev tool: renders every design × level for visual review
+dev/render-check.html Dev tool: browser-run ink-coverage/bounds checks (use with --dump-dom)
+dev/trace.js          Node tool: transform-aware geometry trace, finds shapes escaping the canvas
+dev/pdfcheck.py       Python tool: inspect the --print-to-pdf output (pages, image, A4 size)
+dev/smoke.js          Node test: runs all generators against a mock canvas
 ```
 
-## Start a program from this repository
+## AdSense checklist (do this before applying / going live)
 
-Copy the directory. Give the copy its own git history with `git init` after removing the old `.git` folder, if it has one. Then:
+1. **Own a domain.** AdSense approves sites on real domains with real traffic, not `file://` or subdomains like `*.netlify.app` (use a custom domain).
+2. **Add your publisher ID.** Replace every `ca-pub-XXXXXXXXXXXXXXXX` with your real ID:
+   - the `CBG_CONFIG.adsenseClient` value in `<head>` of `index.html`,
+   - the three `data-ad-client` attributes on the `<ins>` elements,
+   - the `google-adsense-account` meta tag (optional site-verification tag).
+3. **Create ad units.** In AdSense → Ads → By ad unit, create three responsive display units and put their numbers in the three `data-ad-slot` attributes (`0000000001`…`0000000003` are placeholders).
+4. **Upload `ads.txt`** to your domain root with your real publisher ID (file included, one line to edit).
+5. **Replace placeholder URLs** in `index.html` (canonical/OG), `privacy.html`, `terms.html`, `robots.txt`, and `sitemap.xml` with your real domain, and the placeholder contact email with a real address.
+6. **Submit your sitemap** in Google Search Console.
+7. **Update the Privacy Policy** in your AdSense account settings to point at `https://yourdomain.com/privacy.html`.
+8. **EEA/UK + personalized ads → use a certified CMP.** The built-in consent banner is a lightweight starting point. If you serve personalized ads to EEA/UK visitors, Google requires a Google-certified CMP (set one up free via AdSense → Privacy & messaging). The banner in `js/adsense.js` already holds ads back until consent.
+9. **Keep the content.** The how-it-works, why-coloring, and FAQ sections exist so the site has substantive original content — don't strip them down to a bare tool, or AdSense may reject the site.
+10. **Ad placement rules** (already followed): ads are separated from the generator buttons, labeled “Advertisement”, limited to 3 per page, and never inside the artwork.
 
-1. Change `name` in `package.json`.
-2. Set `VITE_APP_TITLE` in `.env.example`, and copy that file to `.env`.
-3. Replace `src/greet.ts` and the call in `src/main.ts` with the program. [Layouts and UIs](docs/ui.md) covers building the page from the DOM and CSS.
+### Auto ads (optional)
 
-## Documentation
+If you enable Auto ads in your AdSense account instead of manual units, the script tag AdSense gives you can replace `js/adsense.js`'s loader — but keep the consent gate: only inject the Auto ads script after consent.
 
-- [Initialization](docs/initialization.md) — prerequisites, copying this repo, and scaffolding with `pnpm create vite`.
-- [Configuration](docs/configuration.md) — the TypeScript configs, Vite, the HTML entry, and env variables.
-- [Setup](docs/setup.md) — install, scripts, the dev server, the production build, and the editor.
-- [Layouts and UIs](docs/ui.md) — building the page from TypeScript and the DOM, laying it out with CSS, and when to reach for a framework.
+## Adding a new design
+
+Open `js/generators.js` and add an entry to `DESIGNS`:
+
+```js
+mydesign: {
+  name: 'My Design', emoji: '🌟', category: 'nature',   // mandalas | nature | animals | adventure
+  draw: function (P, level) {
+    // P = Painter with normalized (0..1) coordinates, P.rng for randomness
+    P.circle(0.5, 0.5, 0.4);
+    P.frame(level);
+  }
+}
+```
+
+Useful helpers: `circle`, `ellipse`, `arc`, `poly`/`polyline`, `petal`, `leaf`, `flower`, `scallopRing`, `zigzagRing`, `hexagon`, `star4`, `star6`, `cloud`, `rrect`, `frame`, and the transforms `radial(n, fn, phase)` and `mirror(cx, fn)`. Then check it in `dev/preview-grid.html` and run `node dev/smoke.js`.
+
+## License
+
+Site code: MIT (see below). Generated coloring pages: personal / classroom / non-commercial use — see `terms.html`.
+
+MIT License — Copyright (c) 2025 Coloring Page Studio. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

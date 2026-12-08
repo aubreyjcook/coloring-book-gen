@@ -1,12 +1,336 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>%VITE_APP_TITLE%</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coloring Page Studio — Free Printable Coloring Page Generator</title>
+  <meta name="description" content="Generate unique printable coloring book pages for free: mandalas, animals, nature scenes and more. Customize every design, print at home on A4 or Letter paper, or download as PNG. No sign-up required." />
+  <meta name="theme-color" content="#6d4aff" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.example.com/" />
+  <!-- Replace ca-pub-XXXXXXXXXXXXXXXX below with your AdSense publisher ID (site verification tag) -->
+  <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Coloring Page Studio" />
+  <meta property="og:title" content="Coloring Page Studio — Free Printable Coloring Page Generator" />
+  <meta property="og:description" content="Create unique printable coloring book pages in seconds — mandalas, animals, nature scenes and more. Print at home or download as PNG. 100% free." />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%96%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    /* ============ AdSense configuration ============ */
+    /* 1. Replace ca-pub-XXXXXXXXXXXXXXXX with your real publisher ID
+       2. Create responsive display ad units in your AdSense account and
+          put each unit's data-ad-slot number on the <ins> elements below. */
+    window.CBG_CONFIG = {
+      adsenseClient: 'ca-pub-XXXXXXXXXXXXXXXX',
+      siteName: 'Coloring Page Studio',
+      siteUrl: 'https://www.example.com'
+    };
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Coloring Page Studio",
+        "url": "https://www.example.com/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "description": "Free printable coloring page generator. Create unique mandalas, animals, nature scenes and patterns, then print at home or download as PNG.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Are these coloring pages really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Generate, print, and download as many pages as you like for personal and classroom use. There is no account, no email address, and no paywall." } },
+          { "@type": "Question", "name": "How do I print a coloring page?", "acceptedAnswer": { "@type": "Answer", "text": "Click Print this page. Your browser's print dialog opens with the design already formatted for A4 or Letter paper. Choose portrait orientation and 100% scale for the best result." } },
+          { "@type": "Question", "name": "What is the print quality?", "acceptedAnswer": { "@type": "Answer", "text": "Every page is rendered at 2048 by 2048 pixels, about 300 DPI on A4 paper, so lines stay crisp when printed." } },
+          { "@type": "Question", "name": "Do you store my data?", "acceptedAnswer": { "@type": "Answer", "text": "No accounts are needed and nothing is uploaded. Saved favorites are stored locally in your browser and never leave your device." } },
+          { "@type": "Question", "name": "Can I use the pages commercially?", "acceptedAnswer": { "@type": "Answer", "text": "Pages are for personal, classroom, and non-commercial use. Reselling or redistributing the pages themselves is not allowed. See the Terms of Use." } },
+          { "@type": "Question", "name": "How many different pages can I make?", "acceptedAnswer": { "@type": "Answer", "text": "Effectively unlimited. Each design is procedurally generated from a random seed, so every click of New variation produces a unique page." } },
+          { "@type": "Question", "name": "Is this safe for kids?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no chat, no accounts, and no user content. Every design is family-friendly line art." } },
+          { "@type": "Question", "name": "Can I use it on a tablet or phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The generator works in any modern browser on desktop, tablet, and phone. Download the PNG and print it later, or print wirelessly." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-icon">🖍️</span><span>Coloring Page Studio</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#generator">Generator</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container">
+        <h1>Free Coloring Page Generator</h1>
+        <p class="hero-sub">Create your own printable coloring book pages in seconds — mandalas, animals, nature scenes, and more. Choose a design, make it yours, and print it at home. No account needed, completely free.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-big" href="#generator">🎨 Create a page</a>
+          <a class="btn btn-ghost btn-big" href="#how-it-works">How it works</a>
+        </div>
+        <p class="hero-trust">
+          <span>✓ Unlimited designs</span>
+          <span>✓ Print-ready for A4 &amp; Letter</span>
+          <span>✓ Works on any device</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Generator ============ -->
+    <section id="generator" class="generator-section">
+      <div class="container">
+        <h2 class="section-title">Create your coloring page</h2>
+        <div class="generator-layout">
+          <div class="canvas-panel">
+            <div class="canvas-frame">
+              <canvas id="preview-canvas" width="900" height="900" aria-label="Generated coloring page preview"></canvas>
+            </div>
+            <p class="canvas-caption"><span id="design-name">Mandala</span> · variation <span id="design-seed">—</span></p>
+            <div class="action-row">
+              <button id="variation-btn" class="btn btn-secondary" type="button">🎲 New variation</button>
+              <button id="random-btn" class="btn btn-secondary" type="button">✨ Surprise me</button>
+              <button id="save-btn" class="btn btn-secondary" type="button">❤️ Save</button>
+            </div>
+            <div class="action-row">
+              <button id="print-btn" class="btn btn-primary btn-big" type="button">🖨️ Print this page</button>
+              <button id="download-btn" class="btn btn-outline btn-big" type="button">⬇️ Download PNG</button>
+            </div>
+          </div>
+
+          <aside class="controls-panel">
+            <h3>1 · Choose a design</h3>
+            <div class="category-chips" id="category-chips" role="group" aria-label="Design categories"></div>
+            <div class="design-grid" id="design-grid"></div>
+
+            <h3>2 · Adjust the style</h3>
+            <label class="slider-row" for="level-slider">Detail level <output id="level-output">Medium</output></label>
+            <input type="range" id="level-slider" min="1" max="3" step="1" value="2" />
+            <p class="slider-hint">Simple pages suit little hands; detailed pages are great for grown-ups too.</p>
+
+            <label class="slider-row" for="lw-slider">Line thickness <output id="lw-output">4</output></label>
+            <input type="range" id="lw-slider" min="2" max="6" step="1" value="4" />
+            <p class="control-hint">Every “New variation” click is a unique page — there are billions of combinations.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Favorites ============ -->
+    <section id="favorites" class="favorites-section">
+      <div class="container">
+        <h2 class="section-title">Your favorites</h2>
+        <p id="favorites-empty" class="muted">Pages you save with the ❤️ button appear here. Click a page to open it again, or print it directly. Favorites are stored only in your browser.</p>
+        <div id="favorites-grid" class="favorites-grid"></div>
+        <div class="favorites-tools">
+          <button id="clear-favorites" class="btn btn-text" type="button" hidden>Clear all favorites</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ad slot 1 ============ -->
+    <div class="container">
+      <div class="ad-container">
+        <div class="ad-box">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="0000000001"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ How it works ============ -->
+    <section id="how-it-works" class="content-section">
+      <div class="container prose">
+        <h2>How it works</h2>
+        <p>Making a coloring book page takes about ten seconds — no downloads, no accounts, no drawing skills required.</p>
+        <div class="steps">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Pick a design</h3>
+            <p>Browse 12 original line-art designs in four categories: mandalas &amp; patterns, nature, animals, and adventure. From kaleidoscopic mandalas to steam trains and dinosaurs, there is something for every age.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Make it yours</h3>
+            <p>Every design is generated fresh from a random seed, so each “New variation” click gives you a one-of-a-kind page. Tune the detail level and line thickness — from easy toddler pages to intricate adult coloring sheets.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Print &amp; color</h3>
+            <p>Print a crisp A4- or Letter-ready page straight from your browser, or download it as a PNG image. Save your favorites and build a whole personal coloring book to print later.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Why coloring pages ============ -->
+    <section id="why" class="content-section alt">
+      <div class="container prose">
+        <h2>Why families love printable coloring pages</h2>
+        <p>Coloring is one of the simplest, most rewarding activities you can share with a child — and printing your own pages at home makes it free and endlessly varied. Instead of buying book after book, you can generate exactly the page a child asks for: a butterfly today, a rocket ship tomorrow, a detailed mandala on a rainy Sunday.</p>
+        <div class="benefit-grid">
+          <div class="benefit-card"><span class="benefit-emoji">🎨</span><h3>Creativity</h3><p>Blank line art gives children full freedom to choose colors, shading, and their own style — no two finished pages are ever alike.</p></div>
+          <div class="benefit-card"><span class="benefit-emoji">✏️</span><h3>Fine motor skills</h3><p>Staying inside the lines builds pencil control and hand–eye coordination, especially for preschool and early-primary children.</p></div>
+          <div class="benefit-card"><span class="benefit-emoji">🧘</span><h3>Calm &amp; focus</h3><p>Repetitive patterns like mandalas are famously relaxing. Many adults use them for mindfulness and stress relief, too.</p></div>
+          <div class="benefit-card"><span class="benefit-emoji">👨‍👩‍👧</span><h3>Screen-free fun</h3><p>A printed page and a box of crayons is quality family time that doesn't involve a screen — perfect for travel, waiting rooms, and quiet afternoons.</p></div>
+        </div>
+        <p>And because every page is generated on your own device, you never run out of fresh designs. When a favorite appears, save it — favorites stay in your browser, ready to print again whenever you need a quick activity.</p>
+      </div>
+    </section>
+
+    <!-- ============ Ad slot 2 ============ -->
+    <div class="container">
+      <div class="ad-container">
+        <div class="ad-box">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="0000000002"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="content-section">
+      <div class="container prose">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Are these coloring pages really free?</summary>
+            <p>Yes. Generate, print, and download as many pages as you like for personal and classroom use. There is no account, no email address, and no paywall — the site is supported by advertising.</p>
+          </details>
+          <details>
+            <summary>How do I print a coloring page?</summary>
+            <p>Click the “Print this page” button. Your browser's print dialog opens with the design already formatted for A4 or Letter paper. Choose portrait orientation and 100% scale for the best result, or use “Save as PDF” to keep a digital copy.</p>
+          </details>
+          <details>
+            <summary>What is the print quality?</summary>
+            <p>Every page is rendered at 2048 × 2048 pixels — roughly 300 DPI on A4 paper — so lines stay smooth and crisp when printed, even on detailed designs.</p>
+          </details>
+          <details>
+            <summary>Do you store my data?</summary>
+            <p>No accounts are needed and nothing you make is uploaded. Saved favorites are stored locally in your browser (localStorage) and never leave your device. Please see our <a href="privacy.html">Privacy Policy</a> for details about cookies used by advertising partners.</p>
+          </details>
+          <details>
+            <summary>Can I use the pages commercially?</summary>
+            <p>Pages are provided for personal, classroom, and non-commercial use. Reselling the pages themselves or redistributing them in coloring books you sell is not allowed — see the <a href="terms.html">Terms of Use</a>.</p>
+          </details>
+          <details>
+            <summary>How many different pages can I make?</summary>
+            <p>Effectively unlimited. Each design is procedurally generated from a random seed, so every click of “New variation” produces a unique page you have almost certainly never seen before.</p>
+          </details>
+          <details>
+            <summary>Is this site safe for kids?</summary>
+            <p>Yes. There is no chat, no accounts, and no user-generated content. Every design is family-friendly line art, and the pages themselves never contain advertising.</p>
+          </details>
+          <details>
+            <summary>Can I use it on a tablet or phone?</summary>
+            <p>Yes. The generator works in any modern browser on desktop, tablet, and phone. On mobile, download the PNG and print it later, or print wirelessly from your device.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ad slot 3 ============ -->
+    <div class="container">
+      <div class="ad-container">
+        <div class="ad-box">
+          <span class="ad-label">Advertisement</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="0000000003"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">🖍️ Coloring Page Studio</p>
+        <p>Free printable coloring pages for kids and grown-ups. Every design is generated fresh on your device — no accounts, no uploads, unlimited variations.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul>
+          <li><a href="index.html#generator">Generator</a></li>
+          <li><a href="index.html#how-it-works">How it works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Legal</p>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="mailto:hello@example.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      © <span id="footer-year">2025</span> Coloring Page Studio · Coloring pages are for personal and classroom use.
+    </div>
+  </footer>
+
+  <!-- ============ Consent banner (GDPR/ePrivacy) ============ -->
+  <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent" hidden>
+    <p><strong>We value your privacy.</strong> This site uses cookies, including those set by Google AdSense, to serve ads and understand traffic. Accept to allow personalized ads, or decline — the generator works either way. <a href="privacy.html">Privacy Policy</a></p>
+    <div class="consent-actions">
+      <button id="consent-accept" class="btn btn-primary" type="button">Accept</button>
+      <button id="consent-decline" class="btn btn-secondary" type="button">Decline</button>
+    </div>
+  </div>
+
+  <!-- ============ Print-only sheet ============ -->
+  <div id="print-sheet" aria-hidden="true">
+    <div class="print-head">
+      <span class="print-title" id="print-title">Coloring Page</span>
+      <span class="print-sub" id="print-sub"></span>
+    </div>
+    <img id="print-image" alt="Coloring page printout" />
+    <div class="print-foot">Coloring Page Studio · Print at 100% scale on A4 or Letter paper</div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="js/generators.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/adsense.js"></script>
+</body>
 </html>

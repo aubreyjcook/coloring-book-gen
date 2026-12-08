@@ -1,0 +1,6 @@
+# ads.txt — Google AdSense seller declaration
+# Upload this file to the ROOT of your domain (e.g. https://www.yourdomain.com/ads.txt).
+# Replace pub-0000000000000000 with YOUR AdSense publisher ID (from your AdSense account).
+# The "f08c47fec0942fa0" line is Google's official AdSense certification line — keep it as-is.
+
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

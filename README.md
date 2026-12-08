@@ -28,6 +28,17 @@ npx serve .
 
 Then open `http://localhost:8000`. For deployment, upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, or cheap shared hosting).
 
+## Deploying to Vercel
+
+This is a pure static site — there is **no build step**, so nothing needs to be installed or compiled on Vercel. The [`vercel.json`](vercel.json) at the repo root already configures this: it serves the production files with Vercel's static builder and never runs `vite build` or any other command.
+
+If a deploy fails with `Command "vite build" exited with 127`, your Vercel **project settings** are still pointing at the old Vite preset (from before this repo became a static site). Two ways to fix it — the repo config is enough once it's committed:
+
+1. **Commit and redeploy.** Push `vercel.json` and redeploy (`vercel --prod`, or push to the connected Git branch). The file overrides the saved build settings.
+2. **Or fix it in the dashboard:** Vercel → your project → Settings → Build & Development Settings → set *Framework Preset* to **Other**, clear the *Build Command*, and set *Output Directory* to `.`.
+
+`cleanUrls: true` means `/privacy` and `/terms` resolve to the `.html` pages; `dev/` and other non-production files are not deployed.
+
 ## Project layout
 
 ```

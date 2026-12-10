@@ -12,6 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Vercel Web Analytics (script install — see index.html for notes).
+       Cookieless, first-party, not gated by the consent banner. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -52,6 +59,7 @@
         <li>Alternatively, you can opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices" rel="noopener">www.aboutads.info</a>.</li>
       </ul>
       <p>Where required by law (for example, in the EEA and UK), advertising cookies are only loaded after you accept them in the consent banner shown on your first visit. If you decline, the generator continues to work and no advertising cookies are set.</p>
+      <p>The consent banner applies to advertising cookies only. The site's own analytics (see section 5) is cookieless and loads regardless of your choice.</p>
 
       <h2>3. Consent and your choices</h2>
       <p>Your consent choice is remembered in your browser. You can change it at any time by clearing this site's data in your browser settings (which resets the banner), or by disabling cookies entirely in your browser preferences. Most browsers also offer a “Do Not Track” setting, which we respect where supported by our advertising partners.</p>
@@ -60,7 +68,13 @@
       <p>The site is designed to be family-friendly. We do not knowingly collect personal information from children of any age, because we do not collect personal information at all. All designs are non-violent, family-friendly line art.</p>
 
       <h2>5. Analytics</h2>
-      <p>We do not currently run our own analytics service. Advertising partners may collect aggregated, non-identifying statistics about ad delivery.</p>
+      <p>When the site is deployed on Vercel, we use <strong>Vercel Web Analytics</strong>, a first-party analytics service provided by Vercel Inc. It collects aggregated, non-personal statistics such as page views, approximate location (country), and device type.</p>
+      <ul>
+        <li>Web Analytics is <strong>cookieless</strong> and sets no cookies on your device.</li>
+        <li>It does not collect personal data and does not track you across other websites.</li>
+        <li>The collected data is processed by Vercel Inc. — see <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel's Privacy Policy</a> for details.</li>
+      </ul>
+      <p>Advertising partners may additionally collect aggregated, non-identifying statistics about ad delivery.</p>
 
       <h2>6. Data security and retention</h2>
       <p>Because no personal data is collected or transmitted by the site itself, there is nothing for us to retain. Data stored in your browser (favorites and settings) remains under your control and is deleted when you clear your browsing data.</p>

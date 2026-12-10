@@ -39,6 +39,28 @@ If a deploy fails with `Command "vite build" exited with 127`, your Vercel **pro
 
 `cleanUrls: true` means `/privacy` and `/terms` resolve to the `.html` pages; `dev/` and other non-production files are not deployed.
 
+### Vercel Web Analytics
+
+The analytics script is already installed in the `<head>` of `index.html`, `privacy.html`, and `terms.html` (script-based install — no npm package, no build step):
+
+```html
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+```
+
+To activate it:
+
+1. In the Vercel dashboard, open your project → **Analytics** → **Web Analytics** → **Enable**.
+2. Redeploy (or just visit the site — the loader at `/_vercel/insights/script.js` is served by Vercel's platform). Live visitors then appear in Analytics → Web Analytics.
+
+Notes:
+
+- The loader only exists on Vercel. Locally (`file://`, `python -m http.server`) or on other hosts it 404s silently; the `window.va` stub is a harmless no-op queue.
+- Web Analytics is cookieless and first-party, so it loads **unconditionally** — the consent banner gates only AdSense advertising cookies. The Privacy Policy (`privacy.html` → “Analytics”) already discloses the service.
+- Want Core Web Vitals too? Add the analogous Speed Insights snippet (`/_vercel/speed-insights/script.js` with `window.si`) and enable it under Analytics → Speed Insights.
+
 ## Project layout
 
 ```

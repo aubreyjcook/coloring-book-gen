@@ -28,6 +28,16 @@
 
   <link rel="stylesheet" href="css/styles.css" />
 
+  <!-- Vercel Web Analytics (script install — no build step). The loader is
+       served by Vercel at /_vercel/insights/script.js once Web Analytics is
+       enabled in the project dashboard. On file:// or non-Vercel hosts it
+       simply 404s; the stub below is a harmless no-op queue. Cookieless and
+       first-party, so it is intentionally NOT gated by the consent banner. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <script>
     /* ============ AdSense configuration ============ */
     /* 1. Replace ca-pub-XXXXXXXXXXXXXXXX with your real publisher ID
